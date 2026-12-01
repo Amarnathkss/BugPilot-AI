@@ -4,6 +4,8 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 
+import authRoutes from "./routes/authRoutes.js";
+
 const app = express();
 
 // Security headers
@@ -32,6 +34,8 @@ app.get("/api/health", (req, res) => {
     },
   });
 });
+
+app.use("/api/auth", authRoutes);
 
 // Handle unknown routes
 app.use((req, res) => {
